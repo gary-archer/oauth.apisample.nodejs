@@ -27,8 +27,7 @@ export class UnhandledExceptionHandler {
     /*
      * Process any thrown exceptions
      */
-    /* eslint-disable @typescript-eslint/no-unused-vars */
-    public onException(exception: any, request: Request, response: Response, next: NextFunction): void {
+    public onException(exception: any, request: Request, response: Response, _next: NextFunction): void {
 
         // Get the log entry for this API request
         const container = response.locals.container as Container;
@@ -57,8 +56,7 @@ export class UnhandledExceptionHandler {
     /*
      * Process any not found routes
      */
-    /* eslint-disable @typescript-eslint/no-unused-vars */
-    public onNotFound(request: Request, response: Response, next: NextFunction): void {
+    public onNotFound(request: Request, response: Response, _next: NextFunction): void {
 
         // Get the log entry for this API request
         const container = response.locals.container as Container;

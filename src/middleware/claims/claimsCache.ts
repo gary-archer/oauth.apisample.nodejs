@@ -26,8 +26,7 @@ export class ClaimsCache {
             stdTTL: this.defaultTimeToLiveSeconds,
         });
 
-        /* eslint-disable @typescript-eslint/no-unused-vars */
-        this.cache.on('expired', (key: string, claims: ExtraClaims) => {
+        this.cache.on('expired', (key: string, _claims: ExtraClaims) => {
             this.debugLogger?.debug(`Expired item has been removed from the cache (hash: ${key})`);
         });
     }
