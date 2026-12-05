@@ -1,6 +1,6 @@
-import {NextFunction, Request, Response} from 'express';
+import type {NextFunction, Request, Response} from 'express';
 import {Container} from 'inversify';
-import {OAuthConfiguration} from '../../configuration/oauthConfiguration.js';
+import type {OAuthConfiguration} from '../../configuration/oauthConfiguration.js';
 import {ClaimsPrincipal} from '../claims/claimsPrincipal.js';
 import {ClaimsReader} from '../claims/claimsReader.js';
 import {ErrorCodes} from '../errors/errorCodes.js';

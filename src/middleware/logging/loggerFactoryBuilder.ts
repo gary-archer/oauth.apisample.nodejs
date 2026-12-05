@@ -1,4 +1,4 @@
-import {LoggerFactory} from './loggerFactory.js';
+import type {LoggerFactory} from './loggerFactory.js';
 import {LoggerFactoryImpl} from './loggerFactoryImpl.js';
 
 /*

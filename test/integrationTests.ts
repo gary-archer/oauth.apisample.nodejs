@@ -12,13 +12,11 @@ import {MockTokenOptions} from './utils/mockTokenOptions.js';
  */
 describe('Integration Tests', () => {
 
-    // Use an HTTP proxy if required
-    const useProxy = false;
-
     // Create the mock authorization server
-    const authorizationServer = new MockAuthorizationServer(useProxy);
+    const authorizationServer = new MockAuthorizationServer();
 
     // Create the API client
+    const useProxy = false;
     const apiBaseUrl = 'https://api.authsamples-dev.com:446';
     const apiClient = new ApiClient(apiBaseUrl, useProxy);
 

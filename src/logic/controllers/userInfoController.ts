@@ -1,4 +1,4 @@
-import {Request, Response} from 'express';
+import type {Request, Response} from 'express';
 import {inject} from 'inversify';
 import {ClaimsPrincipal} from '../../middleware/claims/claimsPrincipal.js';
 import {ResponseWriter} from '../../utilities/responseWriter.js';
@@ -18,7 +18,7 @@ export class UserInfoController {
     /*
      * Return product specific user info from the API to clients
      */
-    public async getUserInfo(request: Request, response: Response): Promise<void> {
+    public async getUserInfo(_request: Request, response: Response): Promise<void> {
 
         const result = {
             title: this.claims.getExtra().title,

@@ -1,7 +1,7 @@
 import {injectable} from 'inversify';
 import NodeCache from 'node-cache';
 import {Logger} from 'winston';
-import {LoggerFactory} from '../logging/loggerFactory.js';
+import type {LoggerFactory} from '../logging/loggerFactory.js';
 import {ExtraClaims} from './extraClaims.js';
 
 /*

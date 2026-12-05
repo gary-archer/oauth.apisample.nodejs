@@ -1,18 +1,18 @@
-import express, {Request, Response, Router} from 'express';
+import express, {type Request, type Response, Router} from 'express';
 import fs from 'node:fs/promises';
 import https from 'node:https';
 import {Container} from 'inversify';
 import {CompositionRoot} from '../dependencies/compositionRoot.js';
-import {Configuration} from '../configuration/configuration.js';
+import type {Configuration} from '../configuration/configuration.js';
 import {CompanyController} from '../logic/controllers/companyController.js';
 import {UserInfoController} from '../logic/controllers/userInfoController.js';
 import {ChildContainerMiddleware} from '../middleware/dependencies/childContainerMiddleware.js';
 import {CustomHeaderMiddleware} from '../middleware/errors/customHeaderMiddleware.js';
 import {UnhandledExceptionHandler} from '../middleware/errors/unhandledExceptionHandler.js';
-import {LoggerFactory} from '../middleware/logging/loggerFactory.js';
+import type {LoggerFactory} from '../middleware/logging/loggerFactory.js';
 import {LoggerMiddleware} from '../middleware/logging/loggerMiddleware.js';
 import {OAuthMiddleware} from '../middleware/oauth/oauthMiddleware.js';
-import {RouteMetadata} from '../middleware/routes/routeMetadata.js';
+import type {RouteMetadata} from '../middleware/routes/routeMetadata.js';
 
 /*
  * Configure HTTP behaviour at application startup

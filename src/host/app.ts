@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import {Container} from 'inversify';
 import 'reflect-metadata';
-import {Configuration} from '../configuration/configuration.js';
+import type {Configuration} from '../configuration/configuration.js';
 import {LoggerFactoryBuilder} from '../middleware/logging/loggerFactoryBuilder.js';
 import {HttpServerConfiguration} from './httpServerConfiguration.js';
 

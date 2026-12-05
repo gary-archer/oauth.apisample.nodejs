@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
 import {ApiClient} from './utils/apiClient.js';
 import {ApiRequestOptions} from './utils/apiRequestOptions.js';
-import {ApiResponse} from './utils/apiResponse.js';
+import type {ApiResponse} from './utils/apiResponse.js';
 import {MockAuthorizationServer} from './utils/mockAuthorizationServer.js';
 import {MockTokenOptions} from './utils/mockTokenOptions.js';
 
@@ -12,13 +12,11 @@ import {MockTokenOptions} from './utils/mockTokenOptions.js';
  */
 describe('Load Test', () => {
 
-    // Use an HTTP proxy if required
-    const useProxy = false;
-
     // Create the mock authorization server
-    const authorizationServer = new MockAuthorizationServer(useProxy);
+    const authorizationServer = new MockAuthorizationServer();
 
     // Create the API client
+    const useProxy = false;
     const apiBaseUrl = 'https://api.authsamples-dev.com:446';
     const apiClient = new ApiClient(apiBaseUrl, useProxy);
 

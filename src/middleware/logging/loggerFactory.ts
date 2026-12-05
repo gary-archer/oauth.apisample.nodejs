@@ -1,5 +1,5 @@
 import {Logger} from 'winston';
-import {LoggingConfiguration} from '../../configuration/loggingConfiguration.js';
+import type {LoggingConfiguration} from '../../configuration/loggingConfiguration.js';
 
 /*
  * An interface to create and get logger objects

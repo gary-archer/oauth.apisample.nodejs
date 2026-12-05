@@ -1,6 +1,6 @@
-import {ApiConfiguration} from './apiConfiguration.js';
-import {LoggingConfiguration} from './loggingConfiguration.js';
-import {OAuthConfiguration} from './oauthConfiguration.js';
+import type {ApiConfiguration} from './apiConfiguration.js';
+import type {LoggingConfiguration} from './loggingConfiguration.js';
+import type {OAuthConfiguration} from './oauthConfiguration.js';
 
 /*
  * A holder for configuration settings

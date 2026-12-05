@@ -5,8 +5,8 @@ import {CustomClaimNames} from '../../middleware/claims/customClaimNames.js';
 import {ClientError} from '../../middleware/errors/clientError.js';
 import {ErrorCodes} from '../../middleware/errors/errorCodes.js';
 import {ErrorFactory} from '../../middleware/errors/errorFactory.js';
-import {Company} from '../entities/company.js';
-import {CompanyTransactions} from '../entities/companyTransactions.js';
+import type {Company} from '../entities/company.js';
+import type {CompanyTransactions} from '../entities/companyTransactions.js';
 import {CompanyRepository} from '../repositories/companyRepository.js';
 
 /*

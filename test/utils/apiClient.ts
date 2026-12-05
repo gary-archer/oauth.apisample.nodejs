@@ -1,9 +1,9 @@
 import {randomUUID} from 'node:crypto';
-import {fetch, RequestInit} from 'undici';
+import {fetch, type RequestInit} from 'undici';
 import {HttpProxy} from '../../src/utilities/httpProxy.js';
 import {ApiRequestOptions} from './apiRequestOptions.js';
-import {ApiResponse} from './apiResponse.js';
-import {ApiResponseMetrics} from './apiResponseMetrics.js';
+import type {ApiResponse} from './apiResponse.js';
+import type {ApiResponseMetrics} from './apiResponseMetrics.js';
 
 /*
  * A utility class to call the API in a parameterized manner

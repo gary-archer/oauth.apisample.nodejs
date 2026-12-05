@@ -1,6 +1,6 @@
-import {Request} from 'express';
-import {RouteLogInfo} from './routeLogInfo.js';
-import {RouteMetadata} from './routeMetadata.js';
+import type {Request} from 'express';
+import type {RouteLogInfo} from './routeLogInfo.js';
+import type {RouteMetadata} from './routeMetadata.js';
 
 /*
  * A helper class to capture logging data

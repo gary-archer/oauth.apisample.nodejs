@@ -1,5 +1,5 @@
-import {Request, Response} from 'express';
-import {ServiceIdentifier} from 'inversify';
+import type {Request, Response} from 'express';
+import type {ServiceIdentifier} from 'inversify';
 
 /*
  * Metadata for a route to enable logging

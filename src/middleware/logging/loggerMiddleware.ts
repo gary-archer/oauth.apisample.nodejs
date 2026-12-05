@@ -1,11 +1,11 @@
-import {NextFunction, Request, Response} from 'express';
+import type {NextFunction, Request, Response} from 'express';
 import {Container} from 'inversify';
 import {INTERFACES} from '../../dependencies/interfaces.js';
-import {LogEntry} from '../logging/logEntry.js';
-import {LoggerFactory} from '../logging/loggerFactory.js';
+import type {LogEntry} from '../logging/logEntry.js';
+import type {LoggerFactory} from '../logging/loggerFactory.js';
 import {LoggerFactoryImpl} from '../logging/loggerFactoryImpl.js';
 import {RouteLogInfoHandler} from '../routes/routeLogInfoHandler.js';
-import {RouteMetadata} from '../routes/routeMetadata.js';
+import type {RouteMetadata} from '../routes/routeMetadata.js';
 
 /*
  * A class to log API requests as JSON objects so that we get structured logging output

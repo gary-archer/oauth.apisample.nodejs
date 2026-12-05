@@ -1,4 +1,4 @@
-import {Request, Response} from 'express';
+import type {Request, Response} from 'express';
 import {inject, injectable} from 'inversify';
 import {createHash} from 'node:crypto';
 import {ClaimsCache} from '../claims/claimsCache.js';

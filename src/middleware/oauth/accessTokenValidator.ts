@@ -1,12 +1,12 @@
 import {inject, injectable} from 'inversify';
-import {JWTPayload, JWTVerifyOptions, jwtVerify} from 'jose';
-import {OAuthConfiguration} from '../../configuration/oauthConfiguration.js';
+import {type JWTPayload, type JWTVerifyOptions, jwtVerify} from 'jose';
+import type {OAuthConfiguration} from '../../configuration/oauthConfiguration.js';
 import {INTERFACES} from '../../dependencies/interfaces.js';
 import {ClaimsReader} from '../claims/claimsReader.js';
 import {CustomClaimNames} from '../claims/customClaimNames.js';
 import {ErrorFactory} from '../errors/errorFactory.js';
 import {ErrorUtils} from '../errors/errorUtils.js';
-import {IdentityLogData} from '../logging/identityLogData.js';
+import type {IdentityLogData} from '../logging/identityLogData.js';
 import {LogEntryImpl} from '../logging/logEntryImpl.js';
 import {JwksRetriever} from './jwksRetriever.js';
 

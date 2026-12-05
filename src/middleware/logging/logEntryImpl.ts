@@ -1,4 +1,4 @@
-import {Request, Response} from 'express';
+import type {Request, Response} from 'express';
 import {injectable} from 'inversify';
 import {randomUUID} from 'node:crypto';
 import os from 'node:os';
@@ -6,10 +6,10 @@ import {TextValidator} from '../../utilities/textValidator.js';
 import {ClientError} from '../errors/clientError.js';
 import {ServerError} from '../errors/serverError.js';
 import {RouteLogInfoHandler} from '../routes/routeLogInfoHandler.js';
-import {IdentityLogData} from './identityLogData.js';
-import {LogEntry} from './logEntry.js';
+import type {IdentityLogData} from './identityLogData.js';
+import type {LogEntry} from './logEntry.js';
 import {LogEntryData} from './logEntryData.js';
-import {PerformanceBreakdown} from './performanceBreakdown.js';
+import type {PerformanceBreakdown} from './performanceBreakdown.js';
 
 /*
  * A log entry collects data during an API request and outputs it at the end

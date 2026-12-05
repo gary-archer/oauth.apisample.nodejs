@@ -1,10 +1,10 @@
-import winston, {Logform, LoggerOptions} from 'winston';
+import winston, {type Logform, type LoggerOptions} from 'winston';
 import DailyRotateFile from 'winston-daily-rotate-file';
 import Transport from 'winston-transport';
-import {LoggingConfiguration} from '../../configuration/loggingConfiguration.js';
+import type {LoggingConfiguration} from '../../configuration/loggingConfiguration.js';
 import {ErrorUtils} from '../errors/errorUtils.js';
 import {LogEntryImpl} from './logEntryImpl.js';
-import {LoggerFactory} from './loggerFactory.js';
+import type {LoggerFactory} from './loggerFactory.js';
 
 /*
  * The logger factory adapts the logger framework to implement preferred logging

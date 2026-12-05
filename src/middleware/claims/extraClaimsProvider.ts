@@ -1,6 +1,6 @@
 import {inject, injectable} from 'inversify';
-import {JWTPayload} from 'jose';
-import {Response} from 'express';
+import type {JWTPayload} from 'jose';
+import type {Response} from 'express';
 import {UserRepository} from '../../logic/repositories/userRepository.js';
 import {ClaimsReader} from './claimsReader.js';
 import {CustomClaimNames} from './customClaimNames.js';

@@ -1,7 +1,7 @@
-import {NextFunction, Request, Response} from 'express';
+import type {NextFunction, Request, Response} from 'express';
 import {Container} from 'inversify';
-import {LoggingConfiguration} from '../../configuration/loggingConfiguration.js';
-import {OAuthConfiguration} from '../../configuration/oauthConfiguration.js';
+import type {LoggingConfiguration} from '../../configuration/loggingConfiguration.js';
+import type {OAuthConfiguration} from '../../configuration/oauthConfiguration.js';
 import {INTERFACES} from '../../dependencies/interfaces.js';
 import {ResponseWriter} from '../../utilities/responseWriter.js';
 import {ClientError} from '../errors/clientError.js';

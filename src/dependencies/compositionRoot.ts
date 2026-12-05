@@ -1,6 +1,6 @@
 import {Container} from 'inversify';
-import {Configuration} from '../configuration/configuration.js';
-import {OAuthConfiguration} from '../configuration/oauthConfiguration.js';
+import type {Configuration} from '../configuration/configuration.js';
+import type {OAuthConfiguration} from '../configuration/oauthConfiguration.js';
 import {CompanyController} from '../logic/controllers/companyController.js';
 import {CompanyRepository} from '../logic/repositories/companyRepository.js';
 import {CompanyService} from '../logic/services/companyService.js';
@@ -8,7 +8,7 @@ import {UserInfoController} from '../logic/controllers/userInfoController.js';
 import {UserRepository} from '../logic/repositories/userRepository.js';
 import {ClaimsCache} from '../middleware/claims/claimsCache.js';
 import {ExtraClaimsProvider} from '../middleware/claims/extraClaimsProvider.js';
-import {LoggerFactory} from '../middleware/logging/loggerFactory.js';
+import type {LoggerFactory} from '../middleware/logging/loggerFactory.js';
 import {AccessTokenValidator} from '../middleware/oauth/accessTokenValidator.js';
 import {JwksRetriever} from '../middleware/oauth/jwksRetriever.js';
 import {OAuthFilter} from '../middleware/oauth/oauthFilter.js';

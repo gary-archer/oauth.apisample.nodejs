@@ -1,4 +1,4 @@
-import {Request, Response} from 'express';
+import type {Request, Response} from 'express';
 import {inject} from 'inversify';
 import {CompanyService} from '../../logic/services/companyService.js';
 import {ErrorCodes} from '../../middleware/errors/errorCodes.js';
@@ -20,7 +20,7 @@ export class CompanyController {
     /*
      * Return a list of companies
      */
-    public async getCompanyList(request: Request, response: Response): Promise<void> {
+    public async getCompanyList(_request: Request, response: Response): Promise<void> {
 
         const result = await this.service.getCompanyList();
         ResponseWriter.writeSuccessResponse(response, 200, result);

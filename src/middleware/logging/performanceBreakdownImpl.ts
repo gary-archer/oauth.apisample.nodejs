@@ -1,4 +1,4 @@
-import {PerformanceBreakdown} from './performanceBreakdown.js';
+import type {PerformanceBreakdown} from './performanceBreakdown.js';
 
 /*
  * Performs basic timing of expensive subtasks
