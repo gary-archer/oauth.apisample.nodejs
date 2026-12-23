@@ -1,6 +1,6 @@
-import {after, before, describe, it} from 'mocha';
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
+import {afterAll, beforeAll, describe, it} from 'vitest';
 import {ApiClient} from './utils/apiClient.js';
 import {ApiRequestOptions} from './utils/apiRequestOptions.js';
 import type {ApiResponse} from './utils/apiResponse.js';
@@ -37,14 +37,14 @@ describe('Load Test', () => {
     /*
      * Start a mock authorization server during tests
      */
-    before(async () => {
+    beforeAll(async () => {
         await authorizationServer.start();
     });
 
     /*
      * Free resources when all tests have completed
      */
-    after(() => {
+    afterAll(() => {
         authorizationServer.stop();
     });
 
@@ -83,7 +83,7 @@ describe('Load Test', () => {
         assert.strictEqual(totalCount, numApiRequests);
         assert.strictEqual(errorCount, 3);
 
-    }).timeout(60 * 1000);
+    }, 60 * 1000);
 
     /*
      * Do some initial work to get multiple access tokens

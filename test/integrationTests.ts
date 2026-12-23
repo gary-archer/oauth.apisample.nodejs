@@ -1,7 +1,7 @@
 import {generateKeyPair} from 'jose';
-import {after, before, describe, it} from 'mocha';
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
+import {afterAll, beforeAll, describe, it} from 'vitest';
 import {ApiClient} from './utils/apiClient.js';
 import {ApiRequestOptions} from './utils/apiRequestOptions.js';
 import {MockAuthorizationServer} from './utils/mockAuthorizationServer.js';
@@ -26,14 +26,14 @@ describe('Integration Tests', () => {
     /*
      * Start a mock authorization server during tests
      */
-    before(async () => {
+    beforeAll(async () => {
         await authorizationServer.start();
     });
 
     /*
      * Free resources when all tests have completed
      */
-    after(() => {
+    afterAll(() => {
         authorizationServer.stop();
     });
 
