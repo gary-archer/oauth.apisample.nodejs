@@ -37,8 +37,8 @@ export class HttpServerConfiguration {
     public async configure(): Promise<void> {
 
         // Initialize routes data
-        const apiBasePath = '/investments';
-        const allRoutes = `${apiBasePath}/*_`;
+        const apiBasePath = '';
+        const allRoutes = `/*_`;
         const routesMetadata = this.getApplicationRoutesMetadata(apiBasePath);
 
         // Create Express middleware

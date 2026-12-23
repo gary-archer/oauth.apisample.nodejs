@@ -16,7 +16,7 @@ export class RouteLogInfoHandler {
 
     public getLogInfo(request: Request) : RouteLogInfo | null {
 
-        // Get the request path, such as '/investments/companies/2/transactions' without the query string
+        // Get the request path, such as '/companies/2/transactions' without the query string
         const requestPath = (request.baseUrl + request.path).replace(/\/+$/, '');
 
         // Find the match in the routes and return log information
@@ -52,8 +52,8 @@ export class RouteLogInfoHandler {
         }
 
         // Check for a match in the route path and the request path, as in these examples:
-        // - /investments/companies/:id/transactions
-        // - /investments/companies/2/transactions
+        // - /companies/:id/transactions
+        // - /companies/2/transactions
         const segments = requestParts.length;
         const resourceIds = [];
         for (let segment = 0; segment < segments; segment++) {
