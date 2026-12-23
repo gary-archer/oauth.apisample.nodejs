@@ -37,9 +37,8 @@ export class HttpServerConfiguration {
     public async configure(): Promise<void> {
 
         // Initialize routes data
-        const apiBasePath = '';
         const allRoutes = `/*_`;
-        const routesMetadata = this.getApplicationRoutesMetadata(apiBasePath);
+        const routesMetadata = this.getApplicationRoutesMetadata();
 
         // Create Express middleware
         const childContainerMiddleware = new ChildContainerMiddleware(this.parentContainer);
@@ -103,24 +102,24 @@ export class HttpServerConfiguration {
     /*
      * Declare data about application routes, also used for request logging
      */
-    private getApplicationRoutesMetadata(apiBasePath: string): RouteMetadata[] {
+    private getApplicationRoutesMetadata(): RouteMetadata[] {
 
         return [
             {
                 method: 'get',
-                path: `${apiBasePath}/userinfo`,
+                path: '/userinfo',
                 controller: UserInfoController,
                 action: (c: UserInfoController) => c.getUserInfo,
             },
             {
                 method: 'get',
-                path: `${apiBasePath}/companies`,
+                path: '/companies',
                 controller: CompanyController,
                 action: (c: CompanyController) => c.getCompanyList,
             },
             {
                 method: 'get',
-                path: `${apiBasePath}/companies/:id/transactions`,
+                path: '/companies/:id/transactions',
                 controller: CompanyController,
                 action: (c: CompanyController) => c.getCompanyTransactions,
             },
