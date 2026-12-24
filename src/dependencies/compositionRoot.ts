@@ -108,7 +108,6 @@ export class CompositionRoot {
 
         // Register the singleton cache
         const claimsCache = new ClaimsCache(
-            this.configuration.oauth.claimsCacheTimeToLiveMinutes,
             this.loggerFactory);
         this.parentContainer.bind(ClaimsCache)
             .toConstantValue(claimsCache);

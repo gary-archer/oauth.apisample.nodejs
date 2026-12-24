@@ -14,8 +14,4 @@ export interface OAuthConfiguration {
     jwksEndpoint: string;
 
     jwksCooldownDuration?: number;
-
-    delegationIdClaimName: string;
-
-    claimsCacheTimeToLiveMinutes: number;
 }

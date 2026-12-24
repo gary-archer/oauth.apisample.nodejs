@@ -15,13 +15,13 @@ export class ClaimsCache {
     private readonly debugLogger: Logger | null;
 
     /*
-     * Set up a cache whose items get a default time to live
+     * Set up a cache whose items get a default time to live of 15 minutes
      */
-    public constructor(timeToLiveMinutes: number, loggerFactory: LoggerFactory) {
+    public constructor(loggerFactory: LoggerFactory) {
 
         this.debugLogger = loggerFactory.getDebugLogger(ClaimsCache.name);
 
-        this.defaultTimeToLiveSeconds = timeToLiveMinutes * 60;
+        this.defaultTimeToLiveSeconds = 15 * 60;
         this.cache = new NodeCache({
             stdTTL: this.defaultTimeToLiveSeconds,
         });
