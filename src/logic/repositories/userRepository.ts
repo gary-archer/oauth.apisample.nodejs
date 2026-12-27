@@ -1,4 +1,4 @@
-import {ExtraClaims} from '../../middleware/claims/extraClaims.js';
+import {ExtraAuthorizationData} from '../../middleware/claims/extraAuthorizationData.js';
 
 /*
  * A repository that returns hard coded data, whereas a real implementation would use a database lookup
@@ -6,24 +6,20 @@ import {ExtraClaims} from '../../middleware/claims/extraClaims.js';
 export class UserRepository {
 
     /*
-     * Receive the manager ID in the access token, as a useful API identity, then look up extra authorization values
+     * Given a manager ID, look up extra values from the API's secondary user record
+     * This is a mock implementation, whereas a real API would use a database
      */
     public async getUserInfoForManagerId(managerId: string): Promise<any> {
 
         if (managerId === '20116') {
 
             // These values are used for the guestadmin@example.com user account
-            return ExtraClaims.create('Global Manager', ['Europe', 'USA', 'Asia']);
-
-        } else if (managerId == '10345') {
-
-            // These values are used for the guestuser@example.com user account
-            return ExtraClaims.create('Regional Manager', ['USA']);
+            return ExtraAuthorizationData.create('Global Manager', ['Europe', 'USA', 'Asia']);
 
         } else {
 
-            // Use empty values for unrecognized users
-            return new ExtraClaims();
+            // These values are used for the guestuser@example.com user account
+            return ExtraAuthorizationData.create('Regional Manager', ['USA']);
         }
     }
 }

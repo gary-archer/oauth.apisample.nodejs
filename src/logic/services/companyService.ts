@@ -55,7 +55,7 @@ export class CompanyService {
     }
 
     /*
-     * A simple example of applying domain specific claims
+     * A simple example of authorization with both values from the access token and extra values
      */
     private isUserAuthorizedForCompany(company: Company): boolean {
 
@@ -71,7 +71,7 @@ export class CompanyService {
         }
 
         // Apply a business rule that links the user's regions to the region of a company resource
-        const found = this.claims.getExtra().regions.find((c) => c === company.region);
+        const found = this.claims.getExtraData().regions.find((c) => c === company.region);
         return !!found;
     }
 

@@ -1,9 +1,9 @@
 import type {Request, Response} from 'express';
 import {inject, injectable} from 'inversify';
 import {createHash} from 'node:crypto';
-import {ClaimsCache} from '../claims/claimsCache.js';
+import {AuthorizationCache} from '../claims/authorizationCache.js';
 import {ClaimsPrincipal} from '../claims/claimsPrincipal.js';
-import {ExtraClaimsProvider} from '../claims/extraClaimsProvider.js';
+import {ExtraAuthorizationDataProvider} from '../claims/extraAuthorizationDataProvider.js';
 import {ErrorFactory} from '../errors/errorFactory.js';
 import {AccessTokenValidator} from './accessTokenValidator.js';
 import {BearerToken} from './bearerToken.js';
@@ -14,18 +14,18 @@ import {BearerToken} from './bearerToken.js';
 @injectable()
 export class OAuthFilter {
 
-    private readonly cache: ClaimsCache;
+    private readonly cache: AuthorizationCache;
     private readonly accessTokenValidator: AccessTokenValidator;
-    private readonly extraClaimsProvider: ExtraClaimsProvider;
+    private readonly authorizationDataProvider: ExtraAuthorizationDataProvider;
 
     public constructor(
-        @inject(ClaimsCache) cache: ClaimsCache,
+        @inject(AuthorizationCache) cache: AuthorizationCache,
         @inject(AccessTokenValidator) accessTokenValidator: AccessTokenValidator,
-        @inject(ExtraClaimsProvider) extraClaimsProvider: ExtraClaimsProvider) {
+        @inject(ExtraAuthorizationDataProvider) authorizationDataProvider: ExtraAuthorizationDataProvider) {
 
         this.cache = cache;
         this.accessTokenValidator = accessTokenValidator;
-        this.extraClaimsProvider = extraClaimsProvider;
+        this.authorizationDataProvider = authorizationDataProvider;
     }
 
     /*
@@ -42,20 +42,18 @@ export class OAuthFilter {
         // Validate the JWT access token on every API request, in a zero trust manner
         const jwtClaims = await this.accessTokenValidator.execute(accessToken);
 
-        // If cached results already exist for this token then return them immediately
+        // Look up cached authorization values
         const accessTokenHash = createHash('sha256').update(accessToken).digest('hex');
-        let extraClaims = this.cache.getItem(accessTokenHash);
-        if (extraClaims) {
-            return new ClaimsPrincipal(jwtClaims, extraClaims);
+        let extraData = this.cache.getUserAttributes(accessTokenHash);
+        if (extraData) {
+            return new ClaimsPrincipal(jwtClaims, extraData);
         }
 
-        // Look up extra authorization values not in the JWT
-        extraClaims = await this.extraClaimsProvider.lookupExtraClaims(jwtClaims, response);
+        // On the first request with a particular access token, look up extra authorization values
+        extraData = await this.authorizationDataProvider.get(jwtClaims, response);
+        this.cache.setUserAttributes(accessTokenHash, extraData, jwtClaims.exp || 0);
 
-        // Cache the extra values for subsequent requests with the same access token
-        this.cache.setItem(accessTokenHash, extraClaims, jwtClaims.exp || 0);
-
-        // Return the final claims used by the API's authorization logic
-        return new ClaimsPrincipal(jwtClaims, extraClaims);
+        // Return a useful claims principal for the API's authorization logic
+        return new ClaimsPrincipal(jwtClaims, extraData);
     }
 }

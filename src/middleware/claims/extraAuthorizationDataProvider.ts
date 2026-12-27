@@ -4,13 +4,13 @@ import type {Response} from 'express';
 import {UserRepository} from '../../logic/repositories/userRepository.js';
 import {ClaimsReader} from './claimsReader.js';
 import {CustomClaimNames} from './customClaimNames.js';
-import {ExtraClaims} from './extraClaims.js';
+import {ExtraAuthorizationData} from './extraAuthorizationData.js';
 
 /*
  * Add extra authorization values that you cannot, or do not want to, manage in the authorization server
  */
 @injectable()
-export class ExtraClaimsProvider {
+export class ExtraAuthorizationDataProvider {
 
     private readonly userRepository: UserRepository;
 
@@ -21,7 +21,7 @@ export class ExtraClaimsProvider {
     /*
      * Get extra values from the API's own data
      */
-    public async lookupExtraClaims(jwtClaims: JWTPayload, _response: Response): Promise<ExtraClaims> {
+    public async get(jwtClaims: JWTPayload, _response: Response): Promise<ExtraAuthorizationData> {
 
         const managerId = ClaimsReader.getStringClaim(jwtClaims, CustomClaimNames.managerId);
         return this.userRepository.getUserInfoForManagerId(managerId);

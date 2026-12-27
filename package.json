@@ -14,8 +14,7 @@
     "testsetup": "./testsetup.sh",
     "integrationtests": "./integration_tests.sh",
     "loadtest": "./load_test.sh",
-    "buildRelease": "rm -rf dist && tsc --sourceMap false",
-    "startRelease": "node dist/host/app.js"
+    "build": "rm -rf dist && tsc --sourceMap false"
   },
   "dependencies": {
     "express": "^5.3.0",

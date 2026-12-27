@@ -2,13 +2,13 @@ import {injectable} from 'inversify';
 import NodeCache from 'node-cache';
 import {Logger} from 'winston';
 import type {LoggerFactory} from '../logging/loggerFactory.js';
-import {ExtraClaims} from './extraClaims.js';
+import {ExtraAuthorizationData} from './extraAuthorizationData.js';
 
 /*
- * A singleton memory cache for extra authorization values
+ * An in memory cache for extra authorization values, e.g. from secondary user records
  */
 @injectable()
-export class ClaimsCache {
+export class AuthorizationCache {
 
     private readonly cache: NodeCache;
     private readonly defaultTimeToLiveSeconds: number;
@@ -19,14 +19,14 @@ export class ClaimsCache {
      */
     public constructor(loggerFactory: LoggerFactory) {
 
-        this.debugLogger = loggerFactory.getDebugLogger(ClaimsCache.name);
+        this.debugLogger = loggerFactory.getDebugLogger(AuthorizationCache.name);
 
         this.defaultTimeToLiveSeconds = 15 * 60;
         this.cache = new NodeCache({
             stdTTL: this.defaultTimeToLiveSeconds,
         });
 
-        this.cache.on('expired', (key: string, _claims: ExtraClaims) => {
+        this.cache.on('expired', (key: string, _claims: ExtraAuthorizationData) => {
             this.debugLogger?.debug(`Expired item has been removed from the cache (hash: ${key})`);
         });
     }
@@ -34,7 +34,7 @@ export class ClaimsCache {
     /*
      * Add an item to the cache and do not exceed the token's expiry or the configured time to live
      */
-    public setItem(accessTokenHash: string, claims: ExtraClaims, exp: number): void {
+    public setUserAttributes(accessTokenHash: string, claims: ExtraAuthorizationData, exp: number): void {
 
         const epochSeconds = Math.floor((new Date().getTime()) / 1000);
         let secondsToCache = exp - epochSeconds;
@@ -53,9 +53,9 @@ export class ClaimsCache {
     /*
      * Get an item from the cache for this token's hash, or return null if not found
      */
-    public getItem(accessTokenHash: string): ExtraClaims | null  {
+    public getUserAttributes(accessTokenHash: string): ExtraAuthorizationData | null  {
 
-        const claims = this.cache.get<ExtraClaims>(accessTokenHash);
+        const claims = this.cache.get<ExtraAuthorizationData>(accessTokenHash);
         if (!claims) {
             return null;
         }

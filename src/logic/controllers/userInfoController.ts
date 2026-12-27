@@ -21,8 +21,8 @@ export class UserInfoController {
     public async getUserInfo(_request: Request, response: Response): Promise<void> {
 
         const result = {
-            title: this.claims.getExtra().title,
-            regions: this.claims.getExtra().regions,
+            title: this.claims.getExtraData().title,
+            regions: this.claims.getExtraData().regions,
         };
         ResponseWriter.writeSuccessResponse(response, 200, result);
     }

@@ -6,8 +6,8 @@ import {CompanyRepository} from '../logic/repositories/companyRepository.js';
 import {CompanyService} from '../logic/services/companyService.js';
 import {UserInfoController} from '../logic/controllers/userInfoController.js';
 import {UserRepository} from '../logic/repositories/userRepository.js';
-import {ClaimsCache} from '../middleware/claims/claimsCache.js';
-import {ExtraClaimsProvider} from '../middleware/claims/extraClaimsProvider.js';
+import {AuthorizationCache} from '../middleware/claims/authorizationCache.js';
+import {ExtraAuthorizationDataProvider} from '../middleware/claims/extraAuthorizationDataProvider.js';
 import type {LoggerFactory} from '../middleware/logging/loggerFactory.js';
 import {AccessTokenValidator} from '../middleware/oauth/accessTokenValidator.js';
 import {JwksRetriever} from '../middleware/oauth/jwksRetriever.js';
@@ -106,14 +106,14 @@ export class CompositionRoot {
      */
     private registerClaimsDependencies(): void {
 
-        // Register the singleton cache
-        const claimsCache = new ClaimsCache(
+        // Register the authorization cache for secondary values
+        const cache = new AuthorizationCache(
             this.loggerFactory);
-        this.parentContainer.bind(ClaimsCache)
-            .toConstantValue(claimsCache);
+        this.parentContainer.bind(AuthorizationCache)
+            .toConstantValue(cache);
 
-        // Register the extra claims provider
-        this.parentContainer.bind(ExtraClaimsProvider)
+        // Register the extra authorization data provider
+        this.parentContainer.bind(ExtraAuthorizationDataProvider)
             .toSelf().inRequestScope();
     }
 
