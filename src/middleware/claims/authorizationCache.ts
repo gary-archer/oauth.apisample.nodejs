@@ -34,7 +34,7 @@ export class AuthorizationCache {
     /*
      * Add an item to the cache and do not exceed the token's expiry or the configured time to live
      */
-    public setUserAttributes(accessTokenHash: string, claims: ExtraAuthorizationData, exp: number): void {
+    public setUserAttributes(accessTokenHash: string, data: ExtraAuthorizationData, exp: number): void {
 
         const epochSeconds = Math.floor((new Date().getTime()) / 1000);
         let secondsToCache = exp - epochSeconds;
@@ -46,7 +46,7 @@ export class AuthorizationCache {
 
             this.debugLogger?.debug(
                 `Adding item to cache for ${secondsToCache} seconds (hash: ${accessTokenHash})`);
-            this.cache.set(accessTokenHash, claims, secondsToCache);
+            this.cache.set(accessTokenHash, data, secondsToCache);
         }
     }
 
@@ -55,12 +55,12 @@ export class AuthorizationCache {
      */
     public getUserAttributes(accessTokenHash: string): ExtraAuthorizationData | null  {
 
-        const claims = this.cache.get<ExtraAuthorizationData>(accessTokenHash);
-        if (!claims) {
+        const data = this.cache.get<ExtraAuthorizationData>(accessTokenHash);
+        if (!data) {
             return null;
         }
 
         this.debugLogger?.debug(`Found existing item in cache (hash: ${accessTokenHash})`);
-        return claims;
+        return data;
     }
 }

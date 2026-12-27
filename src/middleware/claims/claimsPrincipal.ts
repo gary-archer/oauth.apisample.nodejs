@@ -12,9 +12,9 @@ export class ClaimsPrincipal {
     private jwtClaims: JWTPayload;
     private extraData: ExtraAuthorizationData;
 
-    public constructor(jwtClaims: JWTPayload, extraClaims: ExtraAuthorizationData) {
+    public constructor(jwtClaims: JWTPayload, extraData: ExtraAuthorizationData) {
         this.jwtClaims = jwtClaims;
-        this.extraData = extraClaims;
+        this.extraData = extraData;
     }
 
     public getJwt(): JWTPayload {

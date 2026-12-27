@@ -9,7 +9,7 @@ export class UserRepository {
      * Given a manager ID, look up extra values from the API's secondary user record
      * This is a mock implementation, whereas a real API would use a database
      */
-    public async getUserInfoForManagerId(managerId: string): Promise<any> {
+    public async getUserInfoForManagerId(managerId: string): Promise<ExtraAuthorizationData> {
 
         if (managerId === '20116') {
 

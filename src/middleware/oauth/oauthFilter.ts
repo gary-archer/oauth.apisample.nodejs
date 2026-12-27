@@ -29,7 +29,7 @@ export class OAuthFilter {
     }
 
     /*
-     * Validate the OAuth access token and then look up other claims
+     * Do the token validation and look up extra authorization values
      */
     public async execute(request: Request, response: Response): Promise<ClaimsPrincipal> {
 
