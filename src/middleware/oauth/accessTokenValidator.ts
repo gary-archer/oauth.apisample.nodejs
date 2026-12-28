@@ -1,7 +1,7 @@
 import {inject, injectable} from 'inversify';
 import {type JWTPayload, type JWTVerifyOptions, jwtVerify} from 'jose';
 import type {OAuthConfiguration} from '../../configuration/oauthConfiguration.js';
-import {INTERFACES} from '../../dependencies/interfaces.js';
+import {Interfaces} from '../../dependencies/interfaces.js';
 import {ClaimsReader} from '../claims/claimsReader.js';
 import {CustomClaimNames} from '../claims/customClaimNames.js';
 import {ErrorFactory} from '../errors/errorFactory.js';
@@ -21,8 +21,8 @@ export class AccessTokenValidator {
     private readonly jwksRetriever: JwksRetriever;
 
     public constructor(
-        @inject(INTERFACES.OAuthConfiguration) configuration: OAuthConfiguration,
-        @inject(INTERFACES.LogEntry) logEntry: LogEntryImpl,
+        @inject(Interfaces.OAuthConfiguration) configuration: OAuthConfiguration,
+        @inject(Interfaces.LogEntry) logEntry: LogEntryImpl,
         @inject(JwksRetriever) jwksRetriever: JwksRetriever) {
 
         this.configuration = configuration;

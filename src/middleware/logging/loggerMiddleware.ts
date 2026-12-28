@@ -1,6 +1,6 @@
 import type {NextFunction, Request, Response} from 'express';
 import {Container} from 'inversify';
-import {INTERFACES} from '../../dependencies/interfaces.js';
+import {Interfaces} from '../../dependencies/interfaces.js';
 import type {LogEntry} from '../logging/logEntry.js';
 import type {LoggerFactory} from '../logging/loggerFactory.js';
 import {LoggerFactoryImpl} from '../logging/loggerFactoryImpl.js';
@@ -32,7 +32,7 @@ export class LoggerMiddleware {
 
         // Register it against this request's child container so that it can be injected into other places
         const container = response.locals.container as Container;
-        container.bind<LogEntry>(INTERFACES.LogEntry).toConstantValue(logEntry);
+        container.bind<LogEntry>(Interfaces.LogEntry).toConstantValue(logEntry);
 
         // Start the log entry for this API request
         logEntry.start(request, this.routeLogInfoHandler);

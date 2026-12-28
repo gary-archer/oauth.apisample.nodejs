@@ -14,7 +14,7 @@ import {JwksRetriever} from '../middleware/oauth/jwksRetriever.js';
 import {OAuthFilter} from '../middleware/oauth/oauthFilter.js';
 import {HttpProxy} from '../utilities/httpProxy.js';
 import {JsonFileReader} from '../utilities/jsonFileReader.js';
-import {INTERFACES} from './interfaces.js';
+import {Interfaces} from './interfaces.js';
 
 /*
  * Dependency injection composition
@@ -84,7 +84,7 @@ export class CompositionRoot {
     private registerOAuthDependencies(): void {
 
         // Make the OAuth configuration injectable
-        this.parentContainer.bind<OAuthConfiguration>(INTERFACES.OAuthConfiguration)
+        this.parentContainer.bind<OAuthConfiguration>(Interfaces.OAuthConfiguration)
             .toConstantValue(this.configuration.oauth);
 
         // Handle JWT access token validation

@@ -1,5 +1,5 @@
 import {inject, injectable} from 'inversify';
-import {INTERFACES} from '../../dependencies/interfaces.js';
+import {Interfaces} from '../../dependencies/interfaces.js';
 import type {LogEntry} from '../../middleware/logging/logEntry.js';
 import {JsonFileReader} from '../../utilities/jsonFileReader.js';
 import type {Company} from '../entities/company.js';
@@ -16,7 +16,7 @@ export class CompanyRepository {
 
     public constructor(
         @inject(JsonFileReader) jsonReader: JsonFileReader,
-        @inject(INTERFACES.LogEntry) logEntry: LogEntry) {
+        @inject(Interfaces.LogEntry) logEntry: LogEntry) {
 
         this.jsonReader = jsonReader;
         this.logEntry = logEntry;

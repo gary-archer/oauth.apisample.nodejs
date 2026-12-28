@@ -2,7 +2,7 @@ import {inject, injectable} from 'inversify';
 import {createRemoteJWKSet, customFetch, type JWTVerifyGetKey, type RemoteJWKSetOptions} from 'jose';
 import {fetch, type RequestInit} from 'undici';
 import type {OAuthConfiguration} from '../../configuration/oauthConfiguration.js';
-import {INTERFACES} from '../../dependencies/interfaces.js';
+import {Interfaces} from '../../dependencies/interfaces.js';
 import {HttpProxy} from '../../utilities/httpProxy.js';
 
 /*
@@ -15,7 +15,7 @@ export class JwksRetriever {
     private readonly httpProxy: HttpProxy;
 
     public constructor(
-        @inject(INTERFACES.OAuthConfiguration) configuration: OAuthConfiguration,
+        @inject(Interfaces.OAuthConfiguration) configuration: OAuthConfiguration,
         @inject(HttpProxy) httpProxy: HttpProxy) {
 
         this.httpProxy = httpProxy;

@@ -2,7 +2,7 @@ import type {NextFunction, Request, Response} from 'express';
 import {Container} from 'inversify';
 import type {LoggingConfiguration} from '../../configuration/loggingConfiguration.js';
 import type {OAuthConfiguration} from '../../configuration/oauthConfiguration.js';
-import {INTERFACES} from '../../dependencies/interfaces.js';
+import {Interfaces} from '../../dependencies/interfaces.js';
 import {ResponseWriter} from '../../utilities/responseWriter.js';
 import {ClientError} from '../errors/clientError.js';
 import {ErrorUtils} from '../errors/errorUtils.js';
@@ -31,7 +31,7 @@ export class UnhandledExceptionHandler {
 
         // Get the log entry for this API request
         const container = response.locals.container as Container;
-        const logEntry = container.get<LogEntryImpl>(INTERFACES.LogEntry);
+        const logEntry = container.get<LogEntryImpl>(Interfaces.LogEntry);
 
         // Get the error into a known object
         const error = ErrorUtils.fromException(exception);
@@ -60,7 +60,7 @@ export class UnhandledExceptionHandler {
 
         // Get the log entry for this API request
         const container = response.locals.container as Container;
-        const logEntry = container.get<LogEntryImpl>(INTERFACES.LogEntry);
+        const logEntry = container.get<LogEntryImpl>(Interfaces.LogEntry);
 
         // Log and convert to the client error
         const clientError = ErrorUtils.fromRouteNotFound();
