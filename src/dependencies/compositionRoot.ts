@@ -65,7 +65,6 @@ export class CompositionRoot {
 
         this.registerBaseDependencies();
         this.registerOAuthDependencies();
-        this.registerClaimsDependencies();
         this.registerApplicationDependencies();
         return this;
     }
@@ -99,12 +98,6 @@ export class CompositionRoot {
         // Also register a singleton to cache token signing public keys
         this.parentContainer.bind(JwksRetriever)
             .toConstantValue(new JwksRetriever(this.configuration.oauth, this.httpProxy));
-    }
-
-    /*
-     * Register claims related depencencies
-     */
-    private registerClaimsDependencies(): void {
 
         // Register the authorization cache for secondary values
         const cache = new AuthorizationCache(
