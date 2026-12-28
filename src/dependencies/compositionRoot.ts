@@ -83,11 +83,11 @@ export class CompositionRoot {
      */
     private registerOAuthDependencies(): void {
 
-        // Make the configuration injectable
+        // Make the OAuth configuration injectable
         this.parentContainer.bind<OAuthConfiguration>(INTERFACES.OAuthConfiguration)
             .toConstantValue(this.configuration.oauth);
 
-        // Register an object to validate JWT access tokens
+        // Handle JWT access token validation
         this.parentContainer.bind(AccessTokenValidator)
             .toSelf().inTransientScope();
 
@@ -95,7 +95,7 @@ export class CompositionRoot {
         this.parentContainer.bind(OAuthFilter)
             .toSelf().inTransientScope();
 
-        // Also register a singleton to cache token signing public keys
+        // Register a singleton to cache token signing public keys
         this.parentContainer.bind(JwksRetriever)
             .toConstantValue(new JwksRetriever(this.configuration.oauth, this.httpProxy));
 
