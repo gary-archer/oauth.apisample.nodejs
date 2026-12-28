@@ -42,7 +42,7 @@
         "type": "debug",
         "level": "info",
         "overrideLevels": {
-          "ClaimsCache": "info"
+          "AuthorizationCache": "info"
         }
       }
     ]

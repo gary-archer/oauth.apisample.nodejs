@@ -27,7 +27,7 @@ fi
 #
 # Build to the dist folder
 #
-npm run buildRelease
+npm run build
 if [ $? -ne 0 ]; then
   echo 'Problem encountered building the Node.js code'
   exit
