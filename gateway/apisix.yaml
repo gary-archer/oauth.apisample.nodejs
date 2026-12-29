@@ -7,7 +7,9 @@ ssls:
     key: $env://SERVER_KEY
     snis:
       - "*.authsamples-dev.com"
-
+#
+# Configure API hostname based routing and client specific behaviours
+#
 routes:
   - id: api-route
     hosts:
