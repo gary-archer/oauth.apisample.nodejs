@@ -22,6 +22,11 @@ if [ $? -ne 0 ]; then
 fi
 
 #
+# First run the API gateway
+#
+./gateway/start.sh
+
+#
 # Call a shared script to run the API
 #
 ./run_api.sh

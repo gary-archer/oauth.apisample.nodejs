@@ -17,7 +17,7 @@ describe('Integration Tests', () => {
 
     // Create the API client
     const useProxy = false;
-    const apiBaseUrl = 'https://api.authsamples-dev.com:446';
+    const apiBaseUrl = 'https://api.authsamples-dev.com:444/investments';
     const apiClient = new ApiClient(apiBaseUrl, useProxy);
 
     // Create a mock delegation ID for testing
@@ -99,7 +99,7 @@ describe('Integration Tests', () => {
         // Set the access token values
         const jwtOptions = new MockTokenOptions(sessionId);
         jwtOptions.useStandardUser();
-        jwtOptions.audience = 'api.other.com';
+        jwtOptions.audience = 'https://api.other.com';
         const accessToken = await authorizationServer.issueAccessToken(jwtOptions);
 
         // Call the API

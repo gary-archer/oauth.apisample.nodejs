@@ -17,7 +17,7 @@ describe('Load Test', () => {
 
     // Create the API client
     const useProxy = false;
-    const apiBaseUrl = 'https://api.authsamples-dev.com:446';
+    const apiBaseUrl = 'https://api.authsamples-dev.com:444/investments';
     const apiClient = new ApiClient(apiBaseUrl, useProxy);
 
     // Create a delegation ID to represent the load test session

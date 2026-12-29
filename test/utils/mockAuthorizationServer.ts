@@ -1,7 +1,6 @@
 import express, {type Application, type Request, type Response} from 'express';
 import {randomUUID} from 'node:crypto';
-import {readFile} from 'node:fs/promises';
-import https from 'node:https';
+import http from 'node:http';
 import {generateKeyPair, exportJWK, SignJWT, type GenerateKeyPairResult, type JWTPayload} from 'jose';
 import {MockTokenOptions} from './mockTokenOptions.js';
 
@@ -11,7 +10,7 @@ import {MockTokenOptions} from './mockTokenOptions.js';
 export class MockAuthorizationServer {
 
     private application: Application;
-    private httpsServer: https.Server | null;
+    private httpServer: http.Server | null;
     private readonly algorithm: string;
     private keypair!: GenerateKeyPairResult;
     private keyId: string;
@@ -20,7 +19,7 @@ export class MockAuthorizationServer {
     public constructor() {
 
         this.application = express();
-        this.httpsServer = null;
+        this.httpServer = null;
         this.algorithm = 'ES256';
         this.keyId = randomUUID();
         this.keysJson = '';
@@ -32,7 +31,7 @@ export class MockAuthorizationServer {
      */
     public async start(): Promise<void> {
 
-        // Generate a JSON Web Key for our token issuing
+        // Generate a JSON Web Key with which to sign JWT access tokens
         this.keypair = await generateKeyPair(this.algorithm);
 
         // Get the JSON Web Key Set containing the public key
@@ -46,24 +45,17 @@ export class MockAuthorizationServer {
         };
         this.keysJson = JSON.stringify(keys);
 
-        // Load certificate details
-        const pfxFile = await readFile('../certs/authsamples-dev.ssl.p12');
-        const serverOptions = {
-            pfx: pfxFile,
-            passphrase: 'Password1',
-        };
-
-        // Start listening over HTTPS
+        // Start listening on port 8001
         this.application.get('/.well-known/jwks.json', this.getJwks);
-        this.httpsServer = https.createServer(serverOptions, this.application);
-        this.httpsServer.listen(447);
+        this.httpServer = http.createServer(this.application);
+        this.httpServer.listen(8001);
     }
 
     /*
      * Free resources at the end of the test run
      */
     public stop(): void {
-        this.httpsServer?.close();
+        this.httpServer?.close();
     }
 
     /*
@@ -95,7 +87,7 @@ export class MockAuthorizationServer {
     /*
      * Serve the JSON web keyset with public keys
      */
-    private getJwks(request: Request, response: Response): void {
+    private getJwks(_request: Request, response: Response): void {
 
         response.setHeader('content-type', 'application/json');
         response.status(200).send(this.keysJson);
