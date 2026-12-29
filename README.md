@@ -26,8 +26,8 @@ The logs include identity attributes from OAuth JWT access tokens.
 
 ## Local Development Quick Start
 
-Run the code sample from a terminal on Linux, macOS or Windows (with Git bash).  
-The API uses [Real World OAuth Development URLs](https://github.com/gary-archer/oauth.blog/blob/master/public/posts/oauth-infrastructure-setup.mdx) on a local computer.  
+Run the code sample from a terminal on Linux, macOS or Windows (with Git bash).The API uses [Real World OAuth Development URLs](https://github.com/gary-archer/oauth.blog/blob/master/public/posts/oauth-infrastructure-setup.mdx) on a local computer.    
+
 
 ### Prerequisites
 
@@ -97,6 +97,7 @@ Then run integration tests and a load test:
 ## Infrastructure
 
 * Express is the HTTP server that hosts the API endpoints.
+* Apache APISIX exposes the API at an HTTPS URL during development.
 * AWS Cognito is the API's default authorization server.
 * The [jose](https://github.com/panva/jose) library manages in-memory JWT validation.
 * The project includes API deployment resources for Docker and Kubernetes.
