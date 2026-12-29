@@ -45,7 +45,7 @@ export class MockAuthorizationServer {
         };
         this.keysJson = JSON.stringify(keys);
 
-        // Start listening on port 8001
+        // Start listening on port 8001, which the API gateway exposes at https://login.authsamples-dev.com:444
         this.application.get('/.well-known/jwks.json', this.getJwks);
         this.httpServer = http.createServer(this.application);
         this.httpServer.listen(8001);
