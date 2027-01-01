@@ -11,7 +11,7 @@ The final OAuth secured Node.js API code sample, which returns mock `investments
 
 ### API Behaviors
 
-The API can run as part of an OAuth end-to-end setup, to serve my blog's frontend clients.\
+The API can run as part of an OAuth end-to-end setup, to serve my blog's frontend clients.  
 Running the API in this manner forces it to be consumer-focused to its clients:
 
 ![SPA and API](./images/spa-and-api.png)
